@@ -177,7 +177,7 @@ img {
 
 .profile-photo {
   display: block;
-  width: 100%;
+  width: 176px;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
   background: var(--bg-alt);
@@ -225,6 +225,15 @@ img {
   width: 156px;
   height: 156px;
   flex: 0 0 auto;
+}
+
+/* People: member photos, small 4:5 portraits like the Home photo (2026-12) */
+img.person-photo {
+  display: block;
+  width: 112px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: #ffffff;
 }
 
 .placeholder span {
@@ -1071,8 +1080,30 @@ th {
     padding-top: 52px;
   }
 
+  /* Home: photo beside the name, as on phones (2026-12) */
   .profile-card {
-    max-width: 360px;
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    column-gap: 22px;
+    align-items: start;
+    max-width: 520px;
+  }
+
+  .profile-card .profile-photo {
+    grid-row: 1 / span 5;
+    width: 128px;
+  }
+
+  .profile-card > :not(.profile-photo) {
+    grid-column: 2;
+  }
+
+  .profile-card h1 {
+    margin: 0 0 4px;
+  }
+
+  .profile-card p {
+    margin: 0 0 6px;
   }
 
   .person-photo {
@@ -1196,6 +1227,11 @@ th {
     height: 56px;
     max-width: none;
     margin: 0;
+  }
+
+  .member-card img.person-photo {
+    width: 64px;
+    height: auto;
   }
 
   .member-card .person-photo.placeholder {
